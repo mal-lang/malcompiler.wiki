@@ -31,18 +31,28 @@ Comments should not be used for documentation of the language. For documentation
 
 **`define`** declarations look like this:
 ```
-#key1: "value1"
-#key2: "value2"
+#key: "value"
 ```
+For example:
+```
+#id: "com.example.lang"
+#version: "1.2.3"
+#foo: "bar"
+```
+
 Every key must be unique across all MAL specifications in a project, and the keys `#id` and `#version` must be defined in every MAL project.
 
-`#id` can be defined as any string, but by convention it should use [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation) to uniquely identify the MAL project. Example: `#id: "org.mal-lang.examplelang"`
+`#id` can be defined as any string, but by convention it should use [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation) to uniquely identify the MAL project.
 
-`#version` must be defined as a sequence of three numbers separated by dots. The convention is to use [semantic versioning](https://semver.org/) without additional labels. Example: `#version: "1.0.0"`
+`#version` must be defined as a sequence of three numbers separated by dots. The convention is to use [semantic versioning](https://semver.org/) without additional labels.
 
 ## Include
 
 **`include`** declarations look like this:
+```
+include "file"
+```
+For example:
 ```
 include "other1.mal"
 include "subdir/other2.mal"
@@ -62,7 +72,17 @@ category <id>
 }
 ```
 
-A category is a group for assets. The category name does not have to be unique to a **`category`** declaration. If the language is to be compiled for [securiCAD](https://www.foreseeti.com/securicad/), every category must be one of `Attacker`, `Communication`, `Container`, `Networking`, `Security`, `System`, `User`, and `Zone`.
+A category is a group for assets. The category name does not have to be unique to a **`category`** declaration.
+
+If the language is to be compiled for [securiCAD](https://www.foreseeti.com/securicad/), every category must be one of:
+* `Attacker`
+* `Communication`
+* `Container`
+* `Networking`
+* `Security`
+* `System`
+* `User`
+* `Zone`
 
 ## Asset
 
