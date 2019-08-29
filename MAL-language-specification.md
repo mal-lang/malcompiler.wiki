@@ -8,7 +8,7 @@ A MAL specification is a text file consisting of **`define`**, **`include`**, **
 
 ## Comments
 
-Comments can appear anywhere in the MAL specification file. There are two types of commets, line comments and block comments.
+Comments can appear anywhere in the MAL specification file. There are two types of comments, line comments and block comments.
 
 A line comment starts with `//` and ends at the end of that line. For example:
 ```
