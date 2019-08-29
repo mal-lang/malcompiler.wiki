@@ -1,0 +1,65 @@
+# Grammar
+
+The grammar of MAL can be found at <https://github.com/mal-lang/malcompiler/blob/master/grammar>. The grammar is not written to be machine readable, but instead to be human readable yet correct.
+
+# Details
+
+A MAL specification is a text file consisting of `<define>`, `<include>`, `<category>`, and `<associations>` declarations. These declarations can appear in the file in any order and in any number.
+
+## Define
+
+`<define>` declarations look like this:
+```
+#key1: "value1"
+#key2: "value2"
+```
+Every key must be unique across all MAL specifications in a project, and the keys `#id` and `#version` must be defined in every MAL project.
+
+`#id` can be defined as any string, but by convention it should use [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation) to uniquely identify the MAL project. Example: `#id: "org.mal-lang.examplelang"`
+
+`#version` must be defined as a sequence of three numbers separated by dots. The convention is to use [semantic versioning](https://semver.org/) without additional labels. Example: `#version: "1.0.0"`
+
+## Include
+
+`<include>` declarations look like this:
+```
+include "other1.mal"
+include "subdir/other2.mal"
+include "../other3.mal"
+```
+
+Including an other MAL specification is equivalent to replacing the `<include>` declaration with the contents of the included file. If the path of the `<include>` declaration is relative, it will be evaluated as relative to the MAL specification with the `<include>` declaration.
+
+## Category
+
+`<category>` declarations look like this:
+```
+category <id>
+  <meta>*
+{
+  <asset>*
+}
+```
+
+A category is a group for assets. The category name does not have to be unique to a `<category>` declaration. If the language is to be compiled for [securiCAD](https://www.foreseeti.com/securicad/), every category must be one of `Attacker`, `Communication`, `Container`, `Networking`, `Security`, `System`, `User`, and `Zone`.
+
+## Asset
+
+## Associations
+
+`<associations>` declarations look like this:
+```
+associations {
+  <association>*
+}
+```
+
+See `<association>` for more details.
+
+## ID
+
+An `<id>` must start with an upper case or lower case letter or an underscore (`[A-Za-z_]`) and can be followed by zero or more letters, underscores, or digits (`[A-Za-z_0-9]*`). Examples: `Host`, `networkAccess`, `network_access_1`
+
+By convention, categories and assets should start with an upper case letter. Attack steps, variables, fields, and defines should start with a lower case letter. All identifiers should use [camel case](https://en.wikipedia.org/wiki/Camel_case) and underscores are discouraged.
+
+## Meta
