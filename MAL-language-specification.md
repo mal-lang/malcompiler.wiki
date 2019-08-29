@@ -4,11 +4,32 @@ The grammar of MAL can be found at <https://github.com/mal-lang/malcompiler/blob
 
 # Details
 
-A MAL specification is a text file consisting of `<define>`, `<include>`, `<category>`, and `<associations>` declarations. These declarations can appear in the file in any order and in any number.
+A MAL specification is a text file consisting of **`define`**, **`include`**, **`category`**, and **`associations`** declarations. These declarations can appear in the file in any order and in any number.
+
+## Comments
+
+Comments can appear anywhere in the MAL specification file. There are two types of commets, line comments and block comments.
+
+A line comment starts with `//` and ends at the end of that line. For example:
+```
+#id: "com.example.lang" // This is the unique identifier of the language
+#version: "1.2.3"       // This is the version of the language
+```
+
+A block comment starts with `/*` and ends with `*/`, and do not nest. For example:
+```
+/**
+ * These are the required project coordinates of the language
+ */
+#id: "com.example.lang"
+#version: "1.2.3"
+```
+
+Comments should not be used for documentation of the language. For documentation, use **`meta`** declarations instead.
 
 ## Define
 
-`<define>` declarations look like this:
+**`define`** declarations look like this:
 ```
 #key1: "value1"
 #key2: "value2"
@@ -21,18 +42,18 @@ Every key must be unique across all MAL specifications in a project, and the key
 
 ## Include
 
-`<include>` declarations look like this:
+**`include`** declarations look like this:
 ```
 include "other1.mal"
 include "subdir/other2.mal"
 include "../other3.mal"
 ```
 
-Including an other MAL specification is equivalent to replacing the `<include>` declaration with the contents of the included file. If the path of the `<include>` declaration is relative, it will be evaluated as relative to the MAL specification with the `<include>` declaration.
+Including an other MAL specification is equivalent to replacing the **`include`** declaration with the contents of the included file. If the path of the **`include`** declaration is relative, it will be evaluated as relative to the MAL specification containing the **`include`** declaration.
 
 ## Category
 
-`<category>` declarations look like this:
+**`category`** declarations look like this:
 ```
 category <id>
   <meta>*
@@ -41,24 +62,24 @@ category <id>
 }
 ```
 
-A category is a group for assets. The category name does not have to be unique to a `<category>` declaration. If the language is to be compiled for [securiCAD](https://www.foreseeti.com/securicad/), every category must be one of `Attacker`, `Communication`, `Container`, `Networking`, `Security`, `System`, `User`, and `Zone`.
+A category is a group for assets. The category name does not have to be unique to a **`category`** declaration. If the language is to be compiled for [securiCAD](https://www.foreseeti.com/securicad/), every category must be one of `Attacker`, `Communication`, `Container`, `Networking`, `Security`, `System`, `User`, and `Zone`.
 
 ## Asset
 
 ## Associations
 
-`<associations>` declarations look like this:
+**`associations`** declarations look like this:
 ```
 associations {
   <association>*
 }
 ```
 
-See `<association>` for more details.
+See **`association`** for more details.
 
 ## ID
 
-An `<id>` must start with an upper case or lower case letter or an underscore (`[A-Za-z_]`) and can be followed by zero or more letters, underscores, or digits (`[A-Za-z_0-9]*`). Examples: `Host`, `networkAccess`, `network_access_1`
+An **`id`** must start with an upper case or lower case letter or an underscore (`[A-Za-z_]`) and can be followed by zero or more letters, underscores, or digits (`[A-Za-z_0-9]*`). Examples: `Host`, `networkAccess`, `network_access_1`
 
 By convention, categories and assets should start with an upper case letter. Attack steps, variables, fields, and defines should start with a lower case letter. All identifiers should use [camel case](https://en.wikipedia.org/wiki/Camel_case) and underscores are discouraged.
 
