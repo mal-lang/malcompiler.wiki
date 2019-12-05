@@ -86,6 +86,8 @@ If the language is to be compiled for [securiCAD](https://www.foreseeti.com/secu
 
 ## Asset
 
+_TODO_
+
 ## Associations
 
 **`associations`** declarations look like this:
@@ -151,3 +153,36 @@ An **`id`** must start with an upper case or lower case letter or an underscore 
 By convention, categories and assets should start with an upper case letter. Attack steps, variables, fields, and defines should start with a lower case letter. All identifiers should use [camel case](https://en.wikipedia.org/wiki/Camel_case) and underscores are discouraged.
 
 ## Meta
+
+**`meta`** declarations attach different types of information to **`category`**, **`asset`**, **`attackstep`**, and **`association`** declarations.
+
+Valid meta declarations are:
+```
+user info: "Information for users"
+developer info: "Information for language developers"
+modeler info: "Information for modelers"
+```
+These declarations should be used to document the language.
+
+Example:
+```
+category Example
+  user info: "The 'Example' category contains example assets"
+{
+  asset Asset1
+    modeler info: "Connect the attacker to this asset"
+  {
+    | attack
+      modeler info: "This should be the entry point for the attacker"
+      developer info: "This attack step is used to reach compromise on all sub assets"
+      -> subAsset*.compromise
+    | compromise
+      user info: "The attacker has full access on this asset"
+  }
+}
+
+associations {
+  Asset1 [superAsset] 0..1 <-- Hierarchy --> 0..1 [subAsset] Asset1
+    user info: "Assets can be connected in a hierarchy"
+}
+```
