@@ -112,7 +112,26 @@ Network [networks] * <-- NetworkAccess --> * [hosts] Host
 
 These declarations define an association between two assets. In the example above, the association is called `NetworkAccess`. A `Host` can be connected to zero or more `Network`s through the field `networks` and a `Network` can be connected to zero or more `Host`s through the field `hosts`.
 
-The following table describes all valid multiplicities in associations:
+The identifiers in brackets, `[networks]` and `[hosts]` above, are called fields. These can be used in attack steps to specify what can be reached. For example:
+```
+category Example {
+  asset A {
+    | compromise
+      -> b.compromise
+  }
+  asset B {
+    | compromise
+  }
+}
+associations {
+  A [a] * <-- L --> * [b] B
+}
+```
+Because an association is defined between assets `A` and `B`, the field `b` can be used in the attack step `compromise` in the asset `A` to specify that if an asset `A` is compromised, all associated assets `B` are also compromised.
+
+The identifiers between arrows, e.g. `<-- NetworkAccess -->`, are called link names. These names describe the association symmetrically, and gives each association a proper name.
+
+Multiplicities in association specify how the association shall be used in models. The following table describes all valid multiplicities in associations:
 
 | Association                    | Meaning                                                                     |
 | ------------------------------ | --------------------------------------------------------------------------- |
@@ -122,6 +141,8 @@ The following table describes all valid multiplicities in associations:
 | `A [a] * <-- L --> 0..* [b] B` | Same as `A [a] * <-- L --> * [b] B`                                         |
 | `A [a] * <-- L --> 1..1 [b] B` | Same as `A [a] * <-- L --> 1 [b] B`                                         |
 | `A [a] * <-- L --> 1..* [b] B` | Asset `A` must be connected to one or more assets `B` through the field `b` |
+
+In all associations in the table above, the asset `B` can be connected to zero or more assets `A` through the field `a`.
 
 ## ID
 
