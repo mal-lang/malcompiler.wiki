@@ -97,6 +97,36 @@ associations {
 
 See **`association`** for more details.
 
+## Association
+
+**`association`** declarations look like this:
+```
+<id> [<id>] <mult> <-- <id> --> <mult> [<id>] <id>
+  <meta>*
+```
+
+For example:
+```
+Network [networks] * <-- NetworkAccess --> * [hosts] Host
+```
+
+These declarations define an association between two assets. In the example above, the association is called `NetworkAccess`. A `Host` can be connected to zero or more `Network`s through the field `networks` and a `Network` can be connected to zero or more `Host`s through the field `hosts`.
+
+Considering the following example:
+```
+A [a] * <-- L --> <mult> [b] B
+```
+**`mult`** can be:
+
+| `<mult>` | Meaning                                                                     |
+| -------- | --------------------------------------------------------------------------- |
+| `1`      | Asset `A` must be connected to exactly one asset `B` through the field `b`  |
+| `*`      | Asset `A` can be connected to zero or more assets `B` through the field `b` |
+| `0..1`   | Asset `A` can be connected to zero or one asset `B` through the field `b`   |
+| `0..*`   | Same as `*`                                                                 |
+| `1..1`   | Same as `1`                                                                 |
+| `1..*`   | Asset `A` must be connected to one or more assets `B` through the field `b` |
+
 ## ID
 
 An **`id`** must start with an upper case or lower case letter or an underscore (`[A-Za-z_]`) and can be followed by zero or more letters, underscores, or digits (`[A-Za-z_0-9]*`). Examples: `Host`, `networkAccess`, `network_access_1`
