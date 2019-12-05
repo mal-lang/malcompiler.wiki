@@ -118,14 +118,14 @@ A [a] * <-- L --> <mult> [b] B
 ```
 **`mult`** can be:
 
-| `<mult>` | Meaning                                                                     |
-| -------- | --------------------------------------------------------------------------- |
-| `1`      | Asset `A` must be connected to exactly one asset `B` through the field `b`  |
-| `*`      | Asset `A` can be connected to zero or more assets `B` through the field `b` |
-| `0..1`   | Asset `A` can be connected to zero or one asset `B` through the field `b`   |
-| `0..*`   | Same as `*`                                                                 |
-| `1..1`   | Same as `1`                                                                 |
-| `1..*`   | Asset `A` must be connected to one or more assets `B` through the field `b` |
+| `<mult>` | Example | Meaning                                                                     |
+| -------- | ------------------------------ | --------------------------------------------------------------------------- |
+| `1`      | `A [a] * <-- L --> 1 [b] B`    | Asset `A` must be connected to exactly one asset `B` through the field `b`  |
+| `*`      | `A [a] * <-- L --> * [b] B`    | Asset `A` can be connected to zero or more assets `B` through the field `b` |
+| `0..1`   | `A [a] * <-- L --> 0..1 [b] B` | Asset `A` can be connected to zero or one asset `B` through the field `b`   |
+| `0..*`   | `A [a] * <-- L --> 0..* [b] B` | Same as `*`                                                                 |
+| `1..1`   | `A [a] * <-- L --> 1..1 [b] B` | Same as `1`                                                                 |
+| `1..*`   | `A [a] * <-- L --> 1..* [b] B` | Asset `A` must be connected to one or more assets `B` through the field `b` |
 
 ## ID
 
