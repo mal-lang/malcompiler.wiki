@@ -74,16 +74,6 @@ category <id>
 
 A category is a group for assets. The category name does not have to be unique to a **`category`** declaration.
 
-If the language is to be compiled for [securiCAD](https://www.foreseeti.com/securicad/), every category must be one of:
-* `Attacker`
-* `Communication`
-* `Container`
-* `Networking`
-* `Security`
-* `System`
-* `User`
-* `Zone`
-
 ## Asset
 
 _TODO_
